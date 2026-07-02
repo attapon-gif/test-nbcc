@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile, including current lesson progress and unlocked badges.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Student's full name" },
+        "email": { "type": "string", "format": "email", "description": "Student's email address" },
+        "studentId": { "type": "string", "description": "Student's academic ID" },
+        "avatarUrl": { "type": "string", "description": "Student's profile avatar selection URL" },
+        "goal": { "type": "string", "description": "Student's learning objective or dream goal" },
+        "completedWeeks": {
+          "type": "array",
+          "description": "List of week numbers representing completed lessons"
+        },
+        "unlockedBadges": {
+          "type": "array",
+          "description": "List of badge IDs unlocked by the student"
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last updated timestamp" }
+      },
+      "required": ["name", "email", "studentId", "avatarUrl", "goal"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Message or question submitted by a student to the instructor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique inquiry ID" },
+        "topic": { "type": "string", "description": "Inquiry topic category" },
+        "message": { "type": "string", "description": "The detailed message or question" },
+        "date": { "type": "string", "description": "Text representation of date" },
+        "status": { "type": "string", "enum": ["pending", "replied"], "description": "Current status" },
+        "reply": { "type": "string", "description": "Instructor's reply message" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation" }
+      },
+      "required": ["id", "topic", "message", "date", "status"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Information and progress of individual students indexed by their Student ID"
+    },
+    "/students/{studentId}/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Inquiries made by a student to the instructor"
+    }
+  }
+}

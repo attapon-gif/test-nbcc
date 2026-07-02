@@ -1,0 +1,6 @@
+{
+  "name": "Digital and Life Course",
+  "description": "ดิจิทัล กับชีวิต (Digital and Life) - วิทยาลัยชุมชนหนองบัวลำภู",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
